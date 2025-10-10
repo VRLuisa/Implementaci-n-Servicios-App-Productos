@@ -40,14 +40,18 @@ router.post('/', (req, res) => {
 
 //  actualizar
 router.put('/:id', (req, res) => {
+  const { id } = req.params;
+  const changes = req.body;
+
   try {
-    const updated = service.update(req.params.id, req.body);
+    const updated = service.update(id, changes);
     if (!updated) return res.status(404).json({ message: 'Producto no encontrado' });
     res.json({ message: 'Producto actualizado', data: updated });
   } catch (error) {
     res.status(400).json({ message: error.message });
   }
 });
+
 
 // eliminar
 router.delete('/:id', (req, res) => {

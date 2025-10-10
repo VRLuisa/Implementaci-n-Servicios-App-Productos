@@ -43,19 +43,8 @@ class ProductsService {
       throw new Error('Producto no encontrado');
     }
 
+    // actualizaciones parciales
     const product = products[index];
-    // validar y actualiza si hay algun cambio por su relación
-    if (categoryId !== undefined) {  //si se puso categoryId en el body
-      const catOk = categories.find(c => c.id === Number(categoryId));  //si se envio revisa que si exista
-      if (!catOk) throw new Error('categoryId inválido');   // si no existe lanza error
-    }
-    //lo mismo para brandId
-    if (brandId !== undefined) {
-      const brandOk = brands.find(b => b.id === Number(brandId));
-      if (!brandOk) throw new Error('brandId inválido');
-    }
-
-    // actualizaciones parciales        no viene en la solicitud
     products[index] = {
       ...product,
       ...changes
