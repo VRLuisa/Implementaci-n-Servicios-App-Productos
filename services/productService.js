@@ -2,27 +2,27 @@ const { products, categories, brands } = require('../data');
 
 class ProductsService {
   // obtener todos los productos
-  getAll() {
+  async getAll() {
     return products;
   }
 
   // obtener productos por categoría
-  getByCategory(categoryId) {
+  async getByCategory(categoryId) {
     return products.filter(p => p.categoryId === Number(categoryId));
   }
 
   // obtener productos por marca
-  getByBrand(brandId) {
+  async getByBrand(brandId) {
     return products.filter(p => p.brandId === Number(brandId));
   }
 
   // obtener producto por id
-  getById(id) {
+  async getById(id) {
     return products.find(p => p.id === Number(id));
   }
 
   // crear producto
-  create(data) {
+  async create(data) {
     // revisa si hay elementos en el arreglo, obtiene el id más alto que existe, suma 1 sino inicia en 1
     const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
 
@@ -36,7 +36,7 @@ class ProductsService {
   }
 
   // actualizar producto
-  update(id, changes) {
+  async update(id, changes) {
     // busca el producto para actualizar sino devuelve que no se encontro
     const index = products.findIndex(p => p.id === Number(id));
     if (index === -1) {
@@ -54,7 +54,7 @@ class ProductsService {
   }
 
   // eliminar producto
-  delete(id) {
+  async delete(id) {
     const index = products.findIndex(p => p.id === Number(id));
     if (index === -1) return null;
 

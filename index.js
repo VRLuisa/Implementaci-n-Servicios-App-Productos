@@ -1,10 +1,19 @@
+// importaciones
 const express = require('express');
 const routerApi = require('./routes/rutas');
 
+// importar swagger y middlewares de error
+const { logErrors, errorHandler } = require('./middlewares/errorHandler');
+const setupSwagger = require('./swagger');
+
+// instancia del servidor
 const app = express();
+const PORT = 3000;
+
+// middleware para recibir datos JSON
 app.use(express.json());
 
-
+// ruta principal (pantalla de inicio)
 app.get('/', (req, res) => {
   res.send(`
     <!DOCTYPE html>
@@ -40,9 +49,17 @@ app.get('/', (req, res) => {
   `);
 });
 
+// rutas principales
 routerApi(app);
 
-const PORT = 3000;
+// implementación de Swagger
+setupSwagger(app);
+
+// middlewares de error
+app.use(logErrors);
+app.use(errorHandler);
+
+// servidor escuchando
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });

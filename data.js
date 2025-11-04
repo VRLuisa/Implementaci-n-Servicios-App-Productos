@@ -3,7 +3,7 @@ const { generateCategories } = require('./entidades/categories');
 const { generateBrands } = require('./entidades/brands');
 const { generateProducts } = require('./entidades/products');
 
-//datos compartidos para todos los routers (asi siempre será el mismo idcat y idbrand)
+// datos compartidos para todos los routers (así siempre será el mismo idcat y idbrand)
 const users = generateUsers(10);
 const categories = generateCategories(5);
 const brands = generateBrands(5);
